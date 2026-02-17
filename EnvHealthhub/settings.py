@@ -17,7 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Handling Media Files
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR/ 'media/'
+MEDIA_ROOT = BASE_DIR/ 'media'
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
@@ -80,6 +80,7 @@ TEMPLATES = [
 
                 # Context to add avatar in user profile
                 'mainApp.context_processors.avatar_context',
+                
             ],
         },
     },
@@ -125,7 +126,9 @@ AUTHENTICATION_BACKENDS = [
     'accounts.backends.UserName_OauthBackend',
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
+    
     ]
+
 
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
@@ -139,6 +142,7 @@ SOCIALACCOUNT_PROVIDERS = {
         'OAUTH_PKCE_ENABLED': True,
     }
 }
+
 
 # Django allauth config
 SITE_ID = 1
@@ -166,4 +170,7 @@ USE_TZ = True
 
 # Handling static files
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "mainApp/static",
+]
 LOGIN_REDIRECT_URL = '/'

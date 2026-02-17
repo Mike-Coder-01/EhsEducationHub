@@ -1,0 +1,24 @@
+{% extends "account/base_auth.html" %}
+{% load socialaccount %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h2>Welcome back</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Sign in</button>
+</form>
+
+<div class="auth-links">
+  <a href="{% url 'account_reset_password' %}">Forgot password?</a>
+</div>
+
+<hr>
+
+<a class="social-btn" href="{% provider_login_url 'google' %}">
+  Continue with Google
+</a>
+{% endblock %}

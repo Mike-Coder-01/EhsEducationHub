@@ -1,23 +1,50 @@
-// Mobile navigation toggle
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.querySelector('.nav-links');
+const authActions = document.querySelector('.user-actions-registration');
 const body = document.body;
 
-mobileToggle.addEventListener('click', () => {
+mobileToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
     navLinks.classList.toggle('active');
+    authActions.classList.toggle('active');
     body.classList.toggle('nav-active');
-    
-    // Change icon
+
     const icon = mobileToggle.querySelector('i');
-    if (icon.classList.contains('fa-bars')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-    } else {
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-times');
+});
+
+// Single event listener for closing mobile menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (
+        !mobileToggle.contains(e.target) &&
+        !navLinks.contains(e.target) &&
+        !authActions.contains(e.target)
+    ) {
+        navLinks.classList.remove('active');
+        authActions.classList.remove('active');
+        body.classList.remove('nav-active');
+
+        const icon = mobileToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-times');
+    }
+});
+
+// Close mobile menu when clicking on a link
+navLinks.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+        navLinks.classList.remove('active');
+        authActions.classList.remove('active');
+        body.classList.remove('nav-active');
+        const icon = mobileToggle.querySelector('i');
         icon.classList.remove('fa-times');
         icon.classList.add('fa-bars');
     }
 });
-        
+
 // Ask Question Functionality
 const quickAskBtn = document.getElementById('quickAskBtn');
 const heroAskBtn = document.getElementById('heroAskBtn');
@@ -45,23 +72,23 @@ cancelQuestionBtn.addEventListener('click', closeAskQuestionModal);
 // Submit Question
 const submitQuestionBtn = document.getElementById('submitQuestionBtn');
 submitQuestionBtn.addEventListener('click', function() {
-const title = document.getElementById('questionTitle').value;
-const category = document.getElementById('questionCategory').value;
-const details = document.getElementById('questionDetails').value;
+    const title = document.getElementById('questionTitle').value;
+    const category = document.getElementById('questionCategory').value;
+    const details = document.getElementById('questionDetails').value;
 
-if (!title || !category || !details) {
-    alert('Please fill in all required fields');
-    return;
-}
+    if (!title || !category || !details) {
+        alert('Please fill in all required fields');
+        return;
+    }
 
-alert(`Your question "${title}" has been posted successfully!`);
-closeAskQuestionModal();
+    alert(`Your question "${title}" has been posted successfully!`);
+    closeAskQuestionModal();
             
-// Reset form
-document.getElementById('questionTitle').value = '';
-document.getElementById('questionCategory').value = '';
-document.getElementById('questionDetails').value = '';
-document.getElementById('questionTags').value = '';
+    // Reset form
+    document.getElementById('questionTitle').value = '';
+    document.getElementById('questionCategory').value = '';
+    document.getElementById('questionDetails').value = '';
+    document.getElementById('questionTags').value = '';
 });
         
 // Publish Work Functionality
@@ -209,26 +236,32 @@ function loadMoreAnswers() {
 const markAllReadBtn = document.getElementById('markAllReadBtn');
 const notificationBadge = document.querySelector('.notification-badge');
 
-markAllReadBtn.addEventListener('click', function(e) {
-    e.preventDefault();
-    
-    // Remove unread class from all notifications
-    const unreadNotifications = document.querySelectorAll('.notification-item.unread');
-    unreadNotifications.forEach(notification => {
-        notification.classList.remove('unread');
+if (markAllReadBtn) {
+    markAllReadBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Remove unread class from all notifications
+        const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+        unreadNotifications.forEach(notification => {
+            notification.classList.remove('unread');
+        });
+        
+        // Update notification badge
+        if (notificationBadge) {
+            notificationBadge.textContent = '0';
+            notificationBadge.style.display = 'none';
+        }
+        
+        showToast('All notifications marked as read', 'success');
     });
-    
-    // Update notification badge
-    notificationBadge.textContent = '0';
-    notificationBadge.style.display = 'none';
-    
-    showToast('All notifications marked as read', 'success');
-});
+}
 
 // Level progress animation
 function animateLevelProgress() {
     const progressBar = document.getElementById('levelProgress');
-    progressBar.style.width = '75%';
+    if (progressBar) {
+        progressBar.style.width = '75%';
+    }
 }
 
 // Toast notification function
@@ -242,14 +275,14 @@ function showToast(message, type) {
         padding: 15px 20px;
         background-color: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
         color: white;
-        border-radius: (--border-radius);
+        border-radius: var(--border-radius);
         box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         z-index: 3000;
         transform: translateX(100%);
         opacity: 0;
         transition: all 0.3s ease;
         max-width: 300px;
-        `;
+    `;
     toast.textContent = message;
     document.body.appendChild(toast);
     
@@ -297,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - 100)) {
+            if (window.scrollY >= (sectionTop - 100)) {
                 current = section.getAttribute('id');
             }
         });
@@ -312,4 +345,3 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-

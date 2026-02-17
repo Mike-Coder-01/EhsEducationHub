@@ -1,0 +1,23 @@
+{% extends "account/base_auth.html" %}
+{% load i18n %}
+
+{% block title %}Complete Signup{% endblock %}
+
+{% block content %}
+<h2>Almost there</h2>
+
+<p class="muted">
+  You are signing in with your <strong>Google</strong> account.
+  Please confirm your details to continue.
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Finish signup</button>
+</form>
+
+<div class="auth-links">
+  <a href="{% url 'account_login' %}">Back to login</a>
+</div>
+{% endblock %}

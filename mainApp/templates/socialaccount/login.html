@@ -1,0 +1,21 @@
+{% extends "account/base_auth.html" %}
+{% load i18n %}
+
+{% block title %}Continue with Google{% endblock %}
+
+{% block content %}
+<h2>Continue with Google</h2>
+
+<p class="muted">
+  You are about to sign in using your <strong>Google</strong> account.
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Continue</button>
+</form>
+
+<div class="auth-links">
+  <a href="{% url 'account_login' %}">Cancel</a>
+</div>
+{% endblock %}

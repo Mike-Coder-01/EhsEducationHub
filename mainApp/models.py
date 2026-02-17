@@ -105,7 +105,7 @@ class Education(models.Model):
         ('Masters', 'Masters'),
         ('Other', 'Other')
     )
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='education')
+    user = models.OneToOneField(User, on_delete=models.CASCADE, default=1, related_name='education')
     education_level = models.CharField(max_length=15, choices=edu_level)
     institution = models.CharField(max_length=100, default='Not included')
 
@@ -123,8 +123,8 @@ class Semister(models.Model):
         ('Seventh', 'Seventh'),
         ('Eighth', 'Eighth'),
     )
-    education = models.ForeignKey(Education, on_delete=models.CASCADE, related_name='semesters')
-    semester = models.CharField(max_length=15, choices=semester_choices)
+    education = models.ForeignKey(Education, on_delete=models.CASCADE, default=1, related_name='semesters')
+    semester = models.CharField(max_length=15, choices=semester_choices, default='First')
 
     def __str__(self):
         return f'{self.semester} Semester - {self.education.education_level}'
@@ -176,7 +176,14 @@ class Course(models.Model):
     
 class Regulation(models.Model):
     Categories = (
-        ('water supply', 'Water supply'),
+        ('Water supply', 'Water supply'),
+        ('Air Quality', 'Air Quality'),
+        ('Waste', 'Waste'),
+        ('Radiation', 'Radiation'),
+        ('Occupational', 'Occupational'),
+        ('Food', 'Food'),
+        ('Chemical', 'Chemical'),
+        ('Noise', 'Noise'),
     )
     File_format = (
         ('pdf', 'PDF'),
@@ -184,7 +191,8 @@ class Regulation(models.Model):
     )
     category = models.CharField(max_length=12, choices=Categories)
     regulation_name = models.CharField(max_length=200)
-    regulation_file = models.FileField(upload_to='documents/regulations/', default='No file')
+    regulation_file = models.FileField(upload_to='documents/regulations/', null=True, blank=True)
+    description = models.TextField(max_length=300, blank=True, null=True)
     updated_at = models.DateTimeField(auto_now=timezone.now)
     file_format = models.CharField(max_length=12, choices=File_format)
 

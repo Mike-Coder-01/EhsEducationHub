@@ -6,7 +6,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.contrib import messages
 import json
-from . models import Course, Question, QuestionTag, Reply, Education, Semister, Vote
+from . models import Course, Question, QuestionTag, Reply, Education, Semister, Vote, Regulation
 
 # Create your views here.
 def homeView(request):
@@ -117,9 +117,23 @@ def reply_question(request):
 
 
 def regulationView(request):
-    return render(request, 'mainApp/regulations.html')
+    regulations = Regulation.objects.prefetch_related('regulationkeyword_set')
 
-@login_required
+    context = {
+        'regulations': regulations,
+        'water_supply': regulations.filter(category='Water supply'),
+        'air_quality': regulations.filter(category='Air Quality'),
+        'waste': regulations.filter(category='Waste'),
+        'radiation': regulations.filter(category='Radiation'),
+        'occupational': regulations.filter(category='Occupational'),
+        'chemical': regulations.filter(category='Chemical'),
+        'food': regulations.filter(category='Food'),
+        'noise': regulations.filter(category='Noise'),
+    }
+
+    return render(request, 'mainApp/regulations.html', context)
+
+
 def coursesView(request):
     if request.method == 'POST':
         # Get form data
@@ -655,3 +669,5 @@ def rate_answer(request):
             'success': False,
             'message': f'Error: {str(e)}'
         })
+        
+        

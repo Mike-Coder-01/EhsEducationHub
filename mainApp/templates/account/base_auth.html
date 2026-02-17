@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}EnvHealthHub|Auth{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h1 class="brand">EnvHealthHub</h1>
+
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+</body>
+</html>
