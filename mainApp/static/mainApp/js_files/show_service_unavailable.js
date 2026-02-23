@@ -1,44 +1,29 @@
-// const submitFileBtn = document.querySelectorAll('.unavailable-service-btn');
-// let paragraph = document.querySelector('.unavailable-message-paragraph');
-// const serviceUnavailableBlock = document.querySelector('.service-unavailable-block');
-// submitFileBtn.forEach(
-//     btn => {
-//         btn.addEventListener('click', (e) => {
-//             e.preventDefault();
-//             serviceUnavailableBlock.innerHTML = `
-//             <strong><i class="fa-solid fa-bell"></i>Notification</strong>
-//             <p class='unavailable-message-paragraph'>Thank you for trying to use this service, 
-//             but currently the service is unavailable,
-//              we'll notify you when it becomes available</p>`
+const buttons = document.querySelectorAll('.unavailable-service-btn');
 
-//             if(serviceUnavailableBlock.style.display === 'none') {
-//                 serviceUnavailableBlock.style.display = 'flex';
-//             } else {
-//                 serviceUnavailableBlock.style.display = 'none';
-//             }
-//         });
-//     }
-// )
+buttons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
 
-const submitFileBtn = document.querySelectorAll('.unavailable-service-btn');
-const content = document.querySelector('.service-unavailable-block');
-submitFileBtn.forEach(
-    btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
+        const targetId = btn.dataset.target;
+        const block = document.getElementById(targetId);
 
-            let target = btn.dataset.target;
+        // inject message
+        block.innerHTML = `
+            <strong>
+                <i class="fa-solid fa-bell"></i> Notification
+            </strong>
+            <p class="unavailable-message-paragraph">
+                Thank you for trying to use this service,
+                but currently the service is unavailable.
+                We'll notify you when it becomes available.
+            </p>
+        `;
 
-            content = document.getElementById(target).innerHTML = `<strong><i class="fa-solid fa-bell"></i>Notification</strong>
-            <p class='unavailable-message-paragraph'>Thank you for trying to use this service, 
-             but currently the service is unavailable,
-            we'll notify you when it becomes available</p>`
-
-            if(content.style.display == 'none') {
-                serviceUnavailableBlock.style.display = 'flex';
-            } else {
-                content.style.display = 'none'
-            }
-        })
-    }
-)
+        // toggle visibility
+        if (block.style.display === 'none' || block.style.display === '') {
+            block.style.display = 'flex';
+        } else {
+            block.style.display = 'none';
+        }
+    });
+});
